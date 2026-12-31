@@ -1,0 +1,7 @@
+#!/bin/bash
+#cd "$(dirname "$0")"
+router=../test/test.php
+echo "Put function tests inside: ${router}"; 
+echo "Starting PHP server with router: ${router}";
+php -S 127.0.0.1:8000 -t ../test ${router}
+#php ${router} 

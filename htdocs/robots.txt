@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /$
+Disallow: /*
+
+# Point search engines to your sitemap
+Sitemap: https://crox.me/sitemap.xml

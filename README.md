@@ -15,13 +15,29 @@ This is small url shorting service with API (JSON) support.
 - Edit config.php to adjust the following constants:
 
 	**SITE_NAME** # Name that appears in title tag
+
+  
 	**HTTP_S** # For TLS enabled sites put 'https://', otherwise leave it to 'http://'
+
+  
 	**DB_HOST** # database hostname or ip
+
+  
 	**DB_PORT** # tcp port to use
+
+  
 	**DB_NAME** # database name to be used
+
+  
 	**DB_USER** # database username to be used for database above
-	**DB_PASS** # database password  
+
+  
+	**DB_PASS** # database password
+
+   
 	**DBMS** # Type of database engine to use. Valid values are: 'MySQL', 'MariaDB', 'PostgreSQL'.
+
+  
 
 One can use Unix sockets as a connection scheme. In that case adjust $dbSetups[db_engine][dsn] to be like that of [dsn2]. [dsn2] is not used. Only [dsn] is referenced by the code.
 

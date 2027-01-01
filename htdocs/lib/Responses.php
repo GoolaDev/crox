@@ -196,7 +196,7 @@ HTML;
     {
         
         $apiStatusCode = ((int) substr(__FUNCTION__, 4));
-        self::response($type, $apiStatusCode, $statusTitle, $statusMessage); // $statusMessage is Base64ed orgUrl
+        self::response($type, $apiStatusCode, $statusTitle, $statusMessage);
         exit;
 
     }

@@ -99,6 +99,10 @@ button[type=submit]:hover {
   background-color: #45a049;
 }
 
+button#clipbrdCopyBtn {
+  border-radius: 4px;
+}
+
 div.container {
   background: linear-gradient(135deg, #98db1b, #ce6840);
   border-radius: 30px;
@@ -106,12 +110,13 @@ div.container {
 }
 
 div#StatusMsg {
-  margin: 15px auto;
+  margin: 15px 8px 15px auto;
   font-style: italic;
   font-weight: bold;
   color: rgb(82, 39, 39);
   max-width: 100%;
   overflow-wrap: anywhere;
+  display: inline-block;
 }
 
 footer#copyright {
@@ -183,16 +188,34 @@ let aliasElement = null;
 let passwordElement = null;
 let orgUrlElement = null;
 let statusElement = null;
+let copyBtn = null;
+let siteUrl = '<?= SITE_URL ?>' + '/';
+
+function resetFormFields()
+{
+    
+    aliasElement.value = passwordElement.value = orgUrlElement.value = ''; 
+    statusElement.style.display = 'inline-block'; // show statusElement
+    statusElement.textContent = 'How are you doin\' ?';
+    copyBtn.style.display = 'none'; // hide copyBtn
+
+}
 
 function init()
 {
-    
+
     aliasElement = document.getElementById('AliasFormField');
     passwordElement = document.getElementById('PasswordFormField');
     orgUrlElement = document.getElementById('OrgUrlFormField');
     statusElement = document.getElementById('StatusMsg');
-    aliasElement.value = passwordElement.value = orgUrlElement.value = ''; statusElement.textContent = 'How are you doin\' ?';
+    copyBtn = document.getElementById('clipbrdCopyBtn');
+    resetFormFields();
 
+}
+
+function copyToClipboard(copyMe)
+{
+    navigator.clipboard.writeText(copyMe);
 }
 
 function base64Encoder(str) //Base 64 text encoder
@@ -230,7 +253,7 @@ async function sendIt(body, method, contentTypeHeaders)
 async function execCommand(command, alias = '', orgUrlElementB64ed = '', pass = '')
 {
     
-    statusElement.style.display = 'none';
+    statusElement.style.display = 'none'; copyBtn.style.display = 'none';
     const body =  new URLSearchParams(
     {
         Command: command, 
@@ -245,7 +268,7 @@ async function execCommand(command, alias = '', orgUrlElementB64ed = '', pass = 
         const contentType = sendItResponse.headers.get('Content-Type') || '';
         if (contentType.split(';')[0].trim().toLowerCase() !== 'text/html') 
         {
-            statusElement.style.display = 'block';
+            statusElement.style.display = 'inline-block';
             statusElement.textContent = 'Response of unknown content type. This web app uses plain post method and handles text/html content type for reponse. Check the source code on github.';
             console.log('Response is NOT HTML');
             const responseText = await sendItResponse.text();
@@ -262,11 +285,17 @@ async function execCommand(command, alias = '', orgUrlElementB64ed = '', pass = 
         const responseFormat = htmlResponse.querySelector('html').id; //long/short Reponse
         if ((statusCodeTxt !== null) && (htmlTag !== null) && (htmlTag.id === 'shortResponse'))
         {
-            statusElement.style.display = 'block';
+            resetFormFields();
             let displayMessage = '';
             switch (Number.parseInt(statusCodeTxt))
             {
                 case 200: displayMessage = statusTitle + ': ' + statusMessage; break;
+                case 201: 
+                        copyBtn.style.display = ''; // display copyBtn
+                        const shortUrl = siteUrl + alias;
+                        displayMessage = 'Alias: ' + shortUrl + ' created.'; 
+                        copyToClipboard(shortUrl);
+                        break; 
                 default:  displayMessage = statusMessage; break;
             }
             statusElement.textContent = displayMessage;
@@ -350,7 +379,7 @@ document.addEventListener('DOMContentLoaded', init);
     <input type="text" id="AliasFormField" name="AliasFormFieldName" placeholder="Alias  ..." pattern="[A-Za-z0-9_.\-]+" title="Allowed are only alphanumeric characters, underscores, periods and hyphens." required>
     <label for="PasswordFormField">Password for accessing url usage statistics</label>
     <input type="text" id="PasswordFormField" name="PasswordFormFieldName" placeholder="Password for stats  ..." pattern="[A-Za-z0-9_.\-]*" title="Allowed are only alphanumeric characters, underscores, periods and hyphens.">
-    <div id="StatusMsg"></div>
+    <div id="StatusMsg"></div><button id="clipbrdCopyBtn" type="button" onclick="clipbrdCopy();">📋</button>
     <button type="submit" name="command" value="Shorten" onclick="shortenAlias();">Shorten</button>
     <button type="submit" name="command" value="Delete" onclick="deleteAlias();">Delete</button>
     <button type="submit" name="command" value="Stats" onclick="stats4Alias();">Show Alias Hit Count</button>

@@ -71,6 +71,10 @@ button[type=submit]:hover {
   background-color: #45a049;
 }
 
+button#clipbrdCopyBtn {
+  border-radius: 4px;
+}
+
 div.container {
   background: linear-gradient(135deg, #98db1b, #ce6840);
   border-radius: 30px;
@@ -78,7 +82,7 @@ div.container {
 }
 
 div#StatusMsg {
-  margin: 15px auto;
+  margin: 15px 8px 15px auto;
   font-style: italic;
   font-weight: bold;
   color: rgb(82, 39, 39);
@@ -135,6 +139,18 @@ let aliasElement = null;
 let passwordElement = null;
 let orgUrlElement = null;
 let statusElement = null;
+let copyBtn = null;
+let siteUrl = '<?= SITE_URL ?>' + '/';
+
+function resetFormFields()
+{
+    
+    aliasElement.value = passwordElement.value = orgUrlElement.value = ''; 
+    statusElement.style.display = 'inline-block';
+    statusElement.textContent = 'How are you doin\' ?';
+    copyBtn.style.display = 'none';
+
+}
 
 function init()
 {
@@ -143,8 +159,14 @@ function init()
     passwordElement = document.getElementById('PasswordFormField');
     orgUrlElement = document.getElementById('OrgUrlFormField');
     statusElement = document.getElementById('StatusMsg');
-    aliasElement.value = passwordElement.value = orgUrlElement.value = ''; statusElement.textContent = 'How are you doin\' ?';
+    copyBtn = document.getElementById('clipbrdCopyBtn');
+    resetFormFields();
+    
+}
 
+function copyToClipboard(copyMe)
+{
+    navigator.clipboard.writeText(copyMe);
 }
 
 function base64Encoder(str) //Base 64 text encoder
@@ -183,7 +205,8 @@ async function sendIt(body, method, contentTypeHeaders)
 async function execCommand(command, alias = '', orgUrlElementB64ed = '', pass = '')
 {
     
-    statusElement.style.display = 'none';
+    statusElement.style.display = 'none'; copyBtn.style.display = 'none';
+
     const body = JSON.stringify({Command:command, Alias: alias, OrgUrlB64ed: orgUrlElementB64ed, Password: pass});
     try
     {
@@ -201,11 +224,17 @@ async function execCommand(command, alias = '', orgUrlElementB64ed = '', pass = 
         const statusCodeTxt = jsonResponseObj.ApiStatusCode;
         const statusTitle = jsonResponseObj.StatusTitle;
         const statusMessage = jsonResponseObj.StatusMessage;
-        statusElement.style.display = 'block';
+        resetFormFields();
         let displayMessage = '';
         switch (Number.parseInt(statusCodeTxt))
         {
             case 200: displayMessage = statusTitle + ': ' + statusMessage; break;
+            case 201:
+                    copyBtn.style.display = ''; // display copy button
+                    const shortUrl = siteUrl + alias;
+                    displayMessage = 'Alias: ' + shortUrl + ' created.'; 
+                    copyToClipboard(shortUrl);
+                    break; 
             default:  displayMessage = statusMessage; break;
         }
         statusElement.textContent = displayMessage;
@@ -293,7 +322,7 @@ document.addEventListener('DOMContentLoaded', init);
     <input type="text" id="AliasFormField" name="AliasFormFieldName" placeholder="Alias  ..." pattern="[A-Za-z0-9_.\-]+" title="Allowed are only alphanumeric characters, underscores, periods and hyphens." required>
     <label for="PasswordFormField">Password for accessing url usage statistics</label>
     <input type="text" id="PasswordFormField" name="PasswordFormFieldName" placeholder="Password for stats  ..." pattern="[A-Za-z0-9_.\-]*" title="Allowed are only alphanumeric characters, underscores, periods and hyphens.">
-    <div id="StatusMsg"></div>
+    <div id="StatusMsg"></div><button id="clipbrdCopyBtn" type="button" onclick="clipbrdCopy();">📋</button>
     <button type="submit" name="command" value="Shorten" onclick="shortenAliasJson();">Shorten</button>
     <button type="submit" name="command" value="Delete" onclick="deleteAliasJson();">Delete</button>
     <button type="submit" name="command" value="Stats" onclick="stats4AliasJson();">Show Alias Hit Count</button>

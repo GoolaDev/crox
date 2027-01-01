@@ -101,12 +101,12 @@ It has one more command,'Resolve Alias'. It will resolve alias to original url. 
 
 JSON API works only using PUT request method. This is how JSON object literal looks like: 
 
-{
-    "Command":"Shorten", 
-    "Alias":"myshorttag", 
-    "OrgUrlB64ed":"bXlzaG9ydHRhZw==",  
-    "Password":"pass12334"
-}
+	{
+		"Command":"Shorten", 
+		"Alias":"myshorttag", 
+		"OrgUrlB64ed":"bXlzaG9ydHRhZw==",
+		"Password":"pass12334"
+	}
 
 "**Command**" can be any of these: 
 
@@ -122,6 +122,16 @@ This command is only supported by JSON API.
 
 For all commands that use it, "Password" property can be omitted. In that case, back-end will treat it as if you provided DEFAULT_PASS for password, as explained before.
 If any other of the properties is/are omitted, it/they will be treated as empty string, ''.
+
+JSON response looks like this:
+
+	{
+		"ApiStatusCode":403,
+		"StatusTitle":"Alias Not Found",
+		"StatusMessage":"Alias is not in use."
+	}
+
+Response properties can be found inside Response.php/class. Results of some functions are returned using "StatusMessage". 
 
 ## License
 

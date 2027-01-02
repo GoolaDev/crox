@@ -64,8 +64,12 @@ You can use what ever file you want. Just copy some empty txt or php file.
 ***Note on security***
 
 For security purposes it is advisable to leave only **favicon.ico**, **index.php** and **web.cofig/.htaccess** in web root.
-That means that '**lib**' and '**logs**' folders will be outside of it, in some other folder, i.e. in web roots' parent folder.
+That means that '**config.php**', '**lib**' and '**logs**' folders will be outside of it, in some other folder, i.e. in web roots' parent folder.
 That folder can only be one from the list provided by open_basedir.
+If you move config.php out of web root, edit the CONFIG value in the line at the top of **index.php**:
+
+    const CONFIG = __DIR__.DIRECTORY_SEPARATOR.'config.php';
+
 In this case, following constants in config.php must be changed to suite the new (path)/file:
 **LIBFOLDER**, **LOGS_FOLDER**, **LOG_FILE**. You don't need to use logging if you don't want. It is off by default.
 To enable logging, in config.php change 'false' to 'true' in this line:

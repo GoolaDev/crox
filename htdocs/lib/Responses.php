@@ -25,7 +25,7 @@ class Responses
         404 => [ 'statusTitle' => 'Page Not Found', 'statusMessage' => 'Sorry, the page you are looking for does not exist.' ],
         405 => [ 'statusTitle' => 'Method Not Allowed', 'statusMessage' => 'The HTTP method you utilized is not supported. Allowed methods are GET,POST and PUT(json).' ],
         409 => [ 'statusTitle' => 'Conflict', 'statusMessage' => 'That alias is already in use.' ],
-        413 => [ 'statusTitle' => 'Content Too Large', 'statusMessage' => 'Submited form field exceeds allowable maximum size.' ],
+        413 => [ 'statusTitle' => 'Content Too Large', 'statusMessage' => 'Submitted form field exceeds allowable maximum size.' ],
         415 => [ 'statusTitle' => 'PUT method should be used with application/json', 'statusMessage' => 'Unsupported Media Type; expected application/json.' ],
         422 => [ 'statusTitle' => 'Bad input', 'statusMessage' => 'One of the input fields contains invalid characters,is empty or exceeds size limit.' ],
         500 => [ 'statusTitle' => 'Internal Server Error', 'statusMessage' => 'The server encountered an internal error or misconfiguration and was unable to complete your request.' ],

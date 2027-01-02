@@ -24,7 +24,7 @@ const HTTP_S = 'https://'; // For TLS enabled sites put 'https://';
 const SITE_URL = HTTP_S.HTTPHOST;
 
 const DBMS = 'MariaDB'; // DBMS to use.  DMBS is one from the $dbSetups 
-const DB_HOST = 'sql209.byethost15.com';
+const DB_HOST = 'hoster.sqlserver.com';
 const DB_PORT = '3306';
 const DB_NAME = 'hoster_crox_db';
 const DB_USER = 'dbusername';

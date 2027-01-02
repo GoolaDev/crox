@@ -45,7 +45,9 @@ One can use Unix sockets as a connection scheme. In that case adjust $dbSetups[d
 - Run your_site.com/setup_db.php
 
 If all goes well, you should see 'DB setup complete.'.
-Never mind if it complains about not be able to create or access database. This means you've already done this step ;-) 
+Never mind if it complains about not be able to create or access database. This means you've already done this step ;-)
+You might want to alter database accordingly. You will find alter commands in ./etc/sql_setup_queries for corresponding
+database engine. 
 
 - Delete setup_db.php
 

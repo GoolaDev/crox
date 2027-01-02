@@ -1,3 +1,5 @@
+/* Change DB_NAME and DB_TABLE_URLS to the ones from config.php */
+
 /* MySQL 8.0+ and MariaDB 11.4.5+*/
 CREATE DATABASE DB_NAME CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
@@ -22,7 +24,7 @@ ALTER DATABASE DB_NAME
     SET ICU_LOCALE = 'und-u-ks-level3';
 
 /* ------- MySQL,MAriaDB ------- */
-CREATE TABLE DB_NAME.DB_TABLE_URLS /* Change DB_NAME and DB_TABLE_URLS to one from config.php */
+CREATE TABLE DB_NAME.DB_TABLE_URLS
 (
     
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, /* 8 BYTES */
